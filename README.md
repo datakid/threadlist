@@ -1,30 +1,17 @@
-# Kashf
+# Threadlist
 
-Arabic register of names in labelled groups. Each entry has a name, a class and a note.
+A bilingual, browser-only name register rebuilt from [datakid/threaded-list](https://github.com/datakid/threaded-list) (Kashf, revision 382db2b). Open `index.html` directly or serve this directory over HTTP. No build or account required. No hosted URL has been configured here. The interface uses Google Fonts and Lucide from jsDelivr.
 
-## What it does
+## Editing
 
-- Two views of the same data: a sheet, and a text view that uses `# Document title`, `== Group label` and `Name | Class | Note` lines.
-- Imports CSV, JSON and TXT files. Modes are append after the current content, replace it, or merge by group label, with an optional source tag. A report lists the groups and names read and how many rows were skipped as blank, unparseable or under an unknown header.
-- Flags duplicate names with a badge that jumps to them. The import report can remove duplicates.
-- Exports JSON (recommended), CSV or TXT.
-- Sixteen themes. Print options: freeze the header, pure black and white, and sources in print.
-- Autosaves, keeps a history you can preview and restore, shows an undo toast for deletions, adds or removes several groups at once (`+3`, `-2`) and searches with `/`.
+With no saved list, the editor opens an editable sample. Choose More → New list for a blank sheet. Use More for Arabic/English, bulk group changes, duplicate removal and session history. Click a title, group, name, class or note to type. Enter adds a name and Tab advances. Drag group numbers and row handles or use the adjacent menus. Search with `/`.
 
-## What it does not do
+Text mode uses `# Title`, `== Group`, `Name | Class | Note`, `---` for a break before the following group or entry, and `\|` for a literal pipe. Use JSON for full-fidelity backups. Import JSON, CSV or TXT with append, replace or merge by label. CSV carries group, name, class and note, not page settings.
 
-- It has no accounts, sharing or sync. The register is kept in the browser's `localStorage`, and a warning appears if autosave fails because storage is full.
-- It reads only `.csv`, `.json` and `.txt` files.
-- It has no PDF export of its own. Printing uses the browser's print dialog.
+## Layout
 
-## Network and install
+Threaded, Glass and Hand-drawn are the three themes. Page setup controls row ceiling, repeat title, source labels, illustration and monochrome printing. Leave the ceiling blank to paginate by measured height. Use Ctrl/Cmd+Enter or row/group menus for manual breaks. Fit to page temporarily ignores the ceiling and manual breaks and tries smaller sizes down to 50%; if necessary it returns to multiple pages. Use the browser print dialog for PDF, A4, no extra margins or headers. Phone layouts reflow for editing; printed pages use desktop dimensions.
 
-Loads Google Fonts. It makes no other requests, and the register is not uploaded. Not installable; no service worker.
+## Storage and limitations
 
-## Built with
-
-One HTML file, with no build step and no framework. The interface is Arabic with an English switch.
-
-## Run locally
-
-Open `index.html` in a browser, or serve the folder with any static file server.
+Autosaves the current document in localStorage `gov-index-v9`, reading `gov-index-v8` as fallback. Includes title, groups with labels, sources and entries (name, cls, note, src), breaks, language, theme and page settings. History is limited to 80 in-memory states. Data is not synced across sites, devices or browsers. To transfer data from another site, export JSON there and import it here. Print scaling and font availability vary by browser. Next verification: check long bilingual titles, page boundaries and PDF output in the target desktop and mobile browsers.
